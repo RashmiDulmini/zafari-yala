@@ -94,19 +94,7 @@ export default function About() {
           {/* Right Side - Experience Badge */}
           <div className="flex-1 flex flex-col items-center lg:items-end">
             <div className="relative bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl shadow-lg">
-              {/* Decorative Elements */}
-              <div className="absolute -top-4 -right-4 w-20 h-20 opacity-20">
-                <Image 
-                  src="/assets/images/giraffe-silhouette.png" 
-                  alt="" 
-                  width={80} 
-                  height={80}
-                  className="object-contain"
-                  onError={(e) => { e.currentTarget.style.display = 'none' }}
-                />
-              </div>
-              
-              <div className="text-center relative z-10">
+              <div className="text-center">
                 <div className="flex items-baseline gap-3 justify-center">
                   <span className="text-7xl md:text-8xl font-bold text-amber-600 leading-none">3</span>
                   <div className="text-left">
