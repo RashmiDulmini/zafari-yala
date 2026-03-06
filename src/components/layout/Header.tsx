@@ -26,10 +26,10 @@ export default function Header() {
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
           </a>
           <a
-            href="#readings"
+            href="/articles"
             className="text-white hover:text-blue-600 transition-all duration-300 relative group"
           >
-            Readings
+            Articles
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
           </a>
           <a
