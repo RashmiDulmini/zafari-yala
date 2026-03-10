@@ -21,7 +21,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative h-screen min-h-[600px] flex flex-col text-white overflow-hidden">
+    <section id="hero" className="relative h-screen min-h-[600px] flex flex-col text-white overflow-hidden">
       {/* Background slideshow with crossfade */}
       {bgImages.map((src, i) => (
         <div

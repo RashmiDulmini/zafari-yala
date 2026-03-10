@@ -9,7 +9,7 @@ interface ArticleCardProps {
   category: string;
   author: string;
   createdDate: string;
-  readingTime: number;
+  readingTime?: number;
 }
 
 export default function ArticlesCard({
@@ -20,6 +20,14 @@ export default function ArticlesCard({
   createdDate,
   readingTime,
 }: ArticleCardProps) {
+  // Calculate reading time (100 words = 1 min)
+  const calculateReadingTime = (text: string): number => {
+    const words = text.trim().split(/\s+/).length;
+    const minutes = Math.ceil(words / 100);
+    return Math.max(1, minutes);
+  };
+
+  const estimatedReadingTime = readingTime || calculateReadingTime(content);
   return (
     <article className="group bg-white rounded-2xl overflow-hidden shadow-sm transform transition duration-300 border border-gray-100 flex flex-col h-full hover:shadow-md hover:-translate-y-1 hover:cursor-pointer">
       {/* Fixed Size Image Container */}
@@ -50,16 +58,16 @@ export default function ArticlesCard({
 
           <div className="flex items-center gap-2">
             <FiClock className="text-gray-600" />
-            <span>{readingTime} Mins Read</span>
+            <span>{estimatedReadingTime} Mins Read</span>
           </div>
         </div>
 
-        {/* Title - Fixed Height with Ellipsis */}
+        {/* Title */}
         <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2 min-h-[3.5rem] group-hover:text-emerald-800 transition-colors">
           {title}
         </h3>
 
-        {/* Content Excerpt - Fixed Height with Ellipsis */}
+        {/* Content */}
         <p className="text-gray-600 text-sm leading-relaxed mb-4 line-clamp-3 flex-grow">
           {content}
         </p>
