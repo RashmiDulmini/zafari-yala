@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import ArticlesCard from '@/components/articles/ArticlesCard';
+import ArticleCardSkeleton from '@/components/articles/ArticleCardSkeleton';
 import { FiBook } from 'react-icons/fi';
 import { getArticles } from '@/services/articleService';
 import type { Article } from '@/types/article';
@@ -45,7 +46,7 @@ export default function ArticlesPage() {
                 className={`px-6 py-2.5 rounded-xl font-medium text-sm transition-all duration-300 shadow-sm
                   ${
                     selectedCategory === category
-                      ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-200 scale-105'
+                      ? 'bg-[#03381c] text-white shadow-lg shadow-emerald-200 scale-105'
                       : 'bg-white text-gray-700 hover:bg-gray-50 hover:shadow-md border border-gray-200'
                   }`}
               >
@@ -57,9 +58,10 @@ export default function ArticlesPage() {
 
         {/* Loading State */}
         {loading && (
-          <div className="text-center py-16">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-emerald-600 border-t-transparent"></div>
-            <p className="mt-4 text-gray-600">Loading articles...</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: 6 }).map((_, index) => (
+              <ArticleCardSkeleton key={index} />
+            ))}
           </div>
         )}
 
