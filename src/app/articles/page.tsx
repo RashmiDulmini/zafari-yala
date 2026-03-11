@@ -46,7 +46,7 @@ export default function ArticlesPage() {
                 className={`px-6 py-2.5 rounded-xl font-medium text-sm transition-all duration-300 shadow-sm
                   ${
                     selectedCategory === category
-                      ? 'bg-emerald-900 text-white shadow-lg shadow-emerald-200 scale-105'
+                      ? 'bg-[#03381c] text-white shadow-lg shadow-emerald-200 scale-105'
                       : 'bg-white text-gray-700 hover:bg-gray-50 hover:shadow-md border border-gray-200'
                   }`}
               >

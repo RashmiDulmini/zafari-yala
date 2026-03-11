@@ -48,12 +48,19 @@ export default function Header() {
   }, []);
 
   const headerBg = (isOverHero && pathname === '/')
-    ? 'bg-white/10 backdrop-blur-md border-white/20'
-    : 'bg-gray-900/95 backdrop-blur-sm border-gray-900/50';
+    ? 'bg-white/5 backdrop-blur-md border-white/20'
+    : 'bg-[#022814]/95 backdrop-blur-sm border-[#022814]/60';
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 border-b shadow-sm transition-all duration-300 ${headerBg}`}>
-      <div className="container mx-auto px-6 py-6 flex items-center justify-between">
+      {/* Decorative diagonal lines when header is not over hero */}
+      {!(isOverHero && pathname === '/') && (
+        <div className="absolute inset-0 opacity-20 pointer-events-none" style={{
+          backgroundImage: `repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.08) 10px, rgba(0,0,0,0.08) 20px)`
+        }} />
+      )}
+
+      <div className="container mx-auto px-6 py-6 flex items-center justify-between relative z-10">
         {/* Logo */}
         <div className="text-2xl font-bold text-white hover:text-blue-600 transition-colors duration-300 cursor-pointer">
           Zafari.
