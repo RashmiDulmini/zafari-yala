@@ -68,13 +68,13 @@ export default function Header() {
             Home
             <span className={`absolute -bottom-1 left-0 h-0.5 bg-white transition-all duration-300 ${pathname === '/' ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
           </Link>
-          <a
-            href="#gallery"
+          <Link
+            href="/gallery"
             className="text-white hover:text-white transition-all duration-300 relative group"
           >
             Gallery
-            <span className={`absolute -bottom-1 left-0 h-0.5 bg-white transition-all duration-300 ${hash === '#gallery' ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
-          </a>
+            <span className={`absolute -bottom-1 left-0 h-0.5 bg-white transition-all duration-300 ${pathname === '/gallery' ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
+          </Link>
           <a
             href="/articles"
             className="text-white hover:text-white transition-all duration-300 relative group"
