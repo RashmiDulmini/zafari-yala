@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { FiArrowRight } from 'react-icons/fi';
 
 const galleryImages = [
@@ -34,10 +35,10 @@ export default function Gallery() {
 
           {/* View Gallery Button - top right */}
           <div className="mt-4 md:mt-0 md:self-center">
-            <button className="group flex items-center gap-3 bg-amber-500 hover:bg-amber-600 text-white px-5 py-2 rounded-full font-semibold text-sm md:text-base transform transition-transform duration-300 hover:-translate-y-1 hover:scale-105">
+            <Link href="/gallery" className="group flex items-center gap-3 bg-amber-500 hover:bg-amber-600 text-white px-5 py-2 rounded-full font-semibold text-sm md:text-base transform transition-transform duration-300 hover:-translate-y-1 hover:scale-105">
               <span>View Gallery</span>
               <FiArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -59,7 +60,7 @@ export default function Gallery() {
             </div>
           ))}
           {/* View more tile to fill the grid bottom-right */}
-          <div className="relative group overflow-hidden rounded-lg cursor-pointer transition-transform duration-300 hover:scale-[1.02] hover:z-10 flex items-center justify-center bg-white/5 border border-white/10">
+          <Link href="/gallery" className="relative group overflow-hidden rounded-lg cursor-pointer transition-transform duration-300 hover:scale-[1.02] hover:z-10 flex items-center justify-center bg-white/5 border border-white/10">
             <div className="text-center px-4 py-2">
                 <div className="flex items-center justify-center gap-2">
                   <p className="text-amber-400 font-semibold text-lg">View More</p>
@@ -67,7 +68,7 @@ export default function Gallery() {
                 </div>
                 <p className="text-white text-xs mt-1">See the full gallery</p>
               </div>
-          </div>
+          </Link>
         </div>
 
         {/* Mobile Masonry Gallery - 5 images */}
